@@ -1,13 +1,13 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.Scanner;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws FileNotFoundException {
         List<String> teams = Arrays.asList("Red", "Orange", "Yellow", "Green", "Blue", "Indigo", "Violet");
-        int[] wins = new int[7];
+        int[] teamWins = new int[7];
         int ties = 0;
 
         File f = new File("Scoreboard.txt");
@@ -16,16 +16,16 @@ public class Main {
         while (s.hasNextLine()) {
             String line = s.nextLine();
             
-            Scanner sc = new Scanner(line);
-            String team1 = sc.next();
-            String team2 = sc.next();
+            Scanner sLine = new Scanner(line);
+            String team1 = sLine.next();
+            String team2 = sLine.next();
 
             int score1 = 0;
             int score2 = 0;
             boolean team1Turn = true;
 
-            while (sc.hasNextInt()) {
-                int points = sc.nextInt();
+            while (sLine.hasNextInt()) {
+                int points = sLine.nextInt();
                 if (points == 0) {
                     team1Turn = !team1Turn;
                 } else if (team1Turn) {
@@ -34,15 +34,15 @@ public class Main {
                     score2 += points;
                 }
             }
-            sc.close();
+            sLine.close();
 
             if (score1 > score2) 
             {
-                wins[teams.indexOf(team1)]++;
+                teamWins[teams.indexOf(team1)]++;
             } 
             else if (score2 > score1) 
             {
-                wins[teams.indexOf(team2)]++;
+                teamWins[teams.indexOf(team2)]++;
             } 
             else 
             {
@@ -54,8 +54,8 @@ public class Main {
         int maxWins = -1;
         String bestTeam = "";
         for (int i = 0; i < teams.size(); i++) {
-            if (wins[i] > maxWins) {
-                maxWins = wins[i];
+            if (teamWins[i] > maxWins) {
+                maxWins = teamWins[i];
                 bestTeam = teams.get(i);
             }
         }
